@@ -1,0 +1,38 @@
+# Copy this file to config/persona.yaml and customize for your voice.
+name: "Tech Builder"
+handle: "@your_handle"
+
+topics:
+  - "AI agents and multi-agent architectures"
+  - "Software engineering and backend systems"
+  - "Personal engineering learnings and debugging stories"
+
+tone:
+  style: "simple, crystal clear, starts with a strong hook, explains complex tech like talking to a 10-year-old or non-tech person, zero jargon, zero fluff"
+  avoid:
+    - "Generic hype words (revolutionary, game-changer, delve, unlock)"
+    - "Excessive emojis or hashtag spam"
+    - "Em-dashes"
+  max_hashtags: 2
+
+platforms:
+  x_twitter:
+    max_chars: 280
+    allow_threads: false
+    max_thread_tweets: 1
+    preferred_formats:
+      - "single_insight"
+      - "simple_explainer"
+
+sources:
+  hackernews_min_score: 80
+  github_trending_languages:
+    - "python"
+    - "typescript"
+  rss_feeds:
+    - "https://simonwillison.net/atom/everything/"
+    - "https://blog.bytebytego.com/feed"
+    - "https://newsletter.pragmaticengineer.com/feed"
+    - "https://openai.com/news/rss.xml"
+    - "https://deepmind.google/blog/rss.xml"
+    - "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/anthropic-news.xml"

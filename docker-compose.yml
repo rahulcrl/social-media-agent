@@ -1,0 +1,61 @@
+services:
+  temporal:
+    image: temporalio/auto-setup:1.25.2
+    ports:
+      - "7233:7233"
+    environment:
+      - DB=sqlite
+
+  temporal-ui:
+    image: temporalio/ui:2.31.2
+    ports:
+      - "8080:8080"
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+    depends_on:
+      - temporal
+
+  topic-agent:
+    build: .
+    env_file: .env
+    command: ["uv", "run", "uvicorn", "social_media_agent.agents.trending_topic_picker.agent:a2a_app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+
+  creator-agent:
+    build: .
+    env_file: .env
+    command: ["uv", "run", "uvicorn", "social_media_agent.agents.post_creator.agent:a2a_app", "--host", "0.0.0.0", "--port", "8002"]
+    ports:
+      - "8002:8002"
+
+  social-agent:
+    build: .
+    env_file: .env
+    command: ["uv", "run", "uvicorn", "social_media_agent.agents.social_media_manager.agent:a2a_app", "--host", "0.0.0.0", "--port", "8004"]
+    ports:
+      - "8004:8004"
+
+  orchestrator-agent:
+    build: .
+    env_file: .env
+    environment:
+      - TOPIC_AGENT_URL=http://topic-agent:8001
+      - CREATOR_AGENT_URL=http://creator-agent:8002
+      - SOCIAL_AGENT_URL=http://social-agent:8004
+    command: ["uv", "run", "uvicorn", "social_media_agent.agents.orchestrator.agent:a2a_app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    depends_on:
+      - topic-agent
+      - creator-agent
+      - social-agent
+
+  temporal-worker:
+    build: .
+    env_file: .env
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+    command: ["uv", "run", "python", "-m", "social_media_agent.workflows.worker"]
+    depends_on:
+      - temporal

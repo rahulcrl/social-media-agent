@@ -1,0 +1,38 @@
+{
+  "eval_set_id": "post_creator_baseline",
+  "name": "Post Creator Baseline Eval Set",
+  "description": "Verifies Post Creator calls validate_draft_constraints and produces concise X/Twitter JSON.",
+  "eval_cases": [
+    {
+      "eval_id": "single_tweet_adk_a2a",
+      "conversation": [
+        {
+          "invocation_id": "inv-1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Draft an X/Twitter post for this topic: Title: Why A2A and MCP complement each other in multi-agent systems. Source: https://example.com/a2a-mcp. Angle: MCP connects agents to tools; A2A connects agents to agents."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"tweets\": [\"MCP connects agents to tools. A2A connects agents to each other. Together they form the missing standard for composable multi-agent systems.\"], \"rationale\": \"Clear contrast hook under 280 chars.\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "validate_draft_constraints"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
